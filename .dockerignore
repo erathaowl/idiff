@@ -1,0 +1,11 @@
+*
+!CMakeLists.txt
+!LICENSE
+!resource/idiff.png
+!src/
+!tests/
+!third_party/
+!tools/
+**/.venv
+**/__pycache__
+**/.git

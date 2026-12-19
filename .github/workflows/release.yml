@@ -53,4 +53,5 @@ jobs:
             fi
           fi
           gh release create "$TAG" --target "$GITHUB_SHA" --title "idiff $TAG" --generate-notes \
+            "dist/idiff-$TAG-linux-x86_64.tar.gz" \
             "dist/idiff-$TAG-windows.zip" "dist/idiff-$TAG-macos.zip" "dist/idiff-$TAG-macos.dmg"

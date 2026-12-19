@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-19
+
+### Added
+
+- Docker builds and tests the Linux x86-64 binaries. Releases now include
+  an Ubuntu 24.04 tarball with the desktop app, CLI and MCP tools.
+
 ## [0.7.0] - 2026-12-19
 
 ### Added

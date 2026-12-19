@@ -34,7 +34,7 @@ jobs:
     steps:
       - id: validate
         env:
-          VERSION: ${{ inputs.version || '0.7.0' }}
+          VERSION: ${{ inputs.version || '0.7.1' }}
         run: |
           number=${VERSION#v}
           if [[ ! $number =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
@@ -164,49 +164,31 @@ jobs:
             dist/*.zip
           if-no-files-found: error
 
-  # ----------------------------------------------------------------
-  # Linux -- apt, ImageMagick (default backend)
-  #
-  # FFmpeg is intentionally disabled here.  Ubuntu's apt repositories
-  # ship FFmpeg 6.x (libavformat 60.x), but idiff requires FFmpeg
-  # 8.0+ (libavformat >= 62.3) for the vf_scale-based color pipeline.
-  # Building 8.x from source on every CI run would dominate build
-  # time, so we exercise the no-FFmpeg path on Linux instead and rely
-  # on the macOS and Windows jobs to cover the video backend.
-  # ----------------------------------------------------------------
   linux:
     needs: version
-    name: Linux (ImageMagick, no FFmpeg)
+    name: Linux x86-64 (Docker)
     runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ needs.version.outputs.number }}
     steps:
       - uses: actions/checkout@v4
-
-      - name: Install dependencies
+      - name: Build, test and export the Linux archive
         run: |
-          sudo apt-get update
-          sudo apt-get install -y \
-            ffmpeg \
-            libopencv-dev \
-            libmagick++-dev \
-            libraw-dev \
-            libsdl2-dev \
-            libgtk-3-dev \
-            pkg-config
-
-      - name: Configure
+          docker build --progress=plain --build-arg IDIFF_VERSION="$VERSION" \
+            --build-arg JOBS="$(nproc)" --output type=local,dest=dist .
+      - name: Verify the Linux archive
         run: |
-          cmake -B build \
-            -DIDIFF_VERSION=${{ needs.version.outputs.number }} \
-            -DCMAKE_BUILD_TYPE=Release \
-            -DIDIFF_WITH_FFMPEG=OFF \
-            -DIDIFF_BUILD_TESTS=ON
-
-      - name: Build
-        run: cmake --build build -j "$(nproc)"
-
-      - name: Test
-        working-directory: build
-        run: ctest --no-tests=error --output-on-failure -j "$(nproc)"
+          name="idiff-v${VERSION}-linux-x86_64"
+          tar -xzf "dist/$name.tar.gz"
+          test -x "$name/idiff"
+          test -s "$name/idiff.png"
+          test -s "$name/idiff-mcp/idiff_mcp_server.py"
+          test -x "$name/idiffctl/idiffctl.py"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: idiff-linux
+          path: dist/*.tar.gz
+          if-no-files-found: error
 
   windows:
     name: Windows x64
