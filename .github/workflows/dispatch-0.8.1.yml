@@ -1,0 +1,20 @@
+name: Start idiff 0.8.1 release
+on:
+  push:
+    branches: [release/dispatch-0.8.1]
+    paths: [.github/workflows/dispatch-0.8.1.yml]
+permissions:
+  actions: write
+  contents: read
+jobs:
+  dispatch:
+    if: github.event.before == '9ab88b3c9207581e7ef254cae3295f0b8cb2c396'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish only from the verified merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: erathaowl/idiff
+        run: |
+          test "$(gh api repos/erathaowl/idiff/commits/master --jq .sha)" = "9ab88b3c9207581e7ef254cae3295f0b8cb2c396"
+          gh workflow run release.yml --ref master -f version=0.8.1 -f publish=true
