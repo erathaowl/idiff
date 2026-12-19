@@ -190,7 +190,7 @@ The FFmpeg CLI generates test fixtures. Windows and macOS include video support.
 
 ### Windows binaries with Docker
 
-Use Windows containers on a compatible x64 Windows host with Visual Studio
+Use Windows containers on a compatible x64 Windows host with Visual Studio 2026
 C++ x64 tools and CMake tools for Windows (including Ninja), the Windows SDK,
 Git, CMake, FFmpeg and vcpkg installed.
 Set `VCPKG_INSTALLATION_ROOT` to the vcpkg root. Extract the verified x64
@@ -201,7 +201,7 @@ dependencies to `C:\vcpkg_installed` as shown in the Windows job in
 ./scripts/build-windows-docker.ps1 -Version 0.7.1
 ```
 
-The script mounts the host toolchain read-only in a Windows Server 2022
+The script mounts the host toolchain read-only in a Windows Server 2025
 container. It builds with MSVC, runs CTest and places the executable and
 runtime DLLs in `build-windows\src\app`. Use `-Image` to select a compatible
 Windows Server container image. macOS still builds on a native runner.

@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory)][ValidatePattern('^\d+\.\d+\.\d+$')][string]$Version,
-    [string]$Image = 'mcr.microsoft.com/windows/server:ltsc2022'
+    [string]$Image = 'mcr.microsoft.com/windows/server:ltsc2025'
 )
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path "$PSScriptRoot\..").Path
