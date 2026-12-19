@@ -19,7 +19,7 @@ on:
       version:
         value: ${{ jobs.version.outputs.number }}
   push:
-    branches: [master, dev]
+    branches: [master, dev, build/docker-binaries]
   pull_request:
     branches: [master, dev]
 
@@ -34,7 +34,7 @@ jobs:
     steps:
       - id: validate
         env:
-          VERSION: ${{ inputs.version || '0.7.1' }}
+          VERSION: ${{ inputs.version || '0.7.0' }}
         run: |
           number=${VERSION#v}
           if [[ ! $number =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then

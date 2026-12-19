@@ -4,8 +4,6 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
-## [0.7.1] - 2026-12-19
-
 ### Added
 
 - Docker builds and tests the Linux and Windows x86-64 binaries. Releases

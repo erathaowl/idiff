@@ -167,9 +167,9 @@ Run this from the repository root with Docker BuildKit and Linux containers.
 The build runs the Linux test suite before exporting a tarball to `dist/`.
 
 ```bash
-docker build --platform linux/amd64 --build-arg IDIFF_VERSION=0.7.1 \
+docker build --platform linux/amd64 --build-arg IDIFF_VERSION=0.7.0 \
   --output type=local,dest=dist .
-tar -xzf dist/idiff-v0.7.1-linux-x86_64.tar.gz
+tar -xzf dist/idiff-v0.7.0-linux-x86_64.tar.gz
 ```
 
 Omit `IDIFF_VERSION` to use the CMake project version. Set `--build-arg JOBS=4`
@@ -182,7 +182,7 @@ On Ubuntu 26.04, the following packages provide the required libraries.
 
 ```bash
 sudo apt install libopencv-dev libraw-dev libsdl2-dev libgtk-3-dev libmagick++-dev
-./idiff-v0.7.1-linux-x86_64/idiff
+./idiff-v0.7.0-linux-x86_64/idiff
 ```
 
 Linux tests exercise the ImageMagick 7 backend with video playback disabled.
@@ -198,7 +198,7 @@ dependencies to `C:\vcpkg_installed` as shown in the Windows job in
 [ci.yml](.github/workflows/ci.yml).
 
 ```powershell
-./scripts/build-windows-docker.ps1 -Version 0.7.1
+./scripts/build-windows-docker.ps1 -Version 0.7.0
 ```
 
 The script mounts the host toolchain read-only in a Windows Server 2025
@@ -208,7 +208,7 @@ Windows Server container image. macOS still builds on a native runner.
 
 ### GitHub Actions
 
-Run **Build** with a version such as `0.7.1` to test Linux, macOS and
+Run **Build** with a version such as `0.7.0` to test Linux, macOS and
 Windows. The `idiff-linux` artifact contains the Docker-built tarball.
 Download the `idiff-windows` artifact and extract the enclosed
 ZIP before starting `idiff.exe`. The version is embedded in the executable.
@@ -217,7 +217,7 @@ Windows requires the Visual C++ x64 runtime.
 **Release** calls the same build and also packages the macOS app.
 Enter a version and leave **Publish a GitHub Release** unchecked for a
 dry run. Check it to publish the tested archives for the selected commit.
-Pushing a tag such as `v0.7.1` publishes automatically after all jobs pass.
+Pushing a tag such as `v0.7.0` publishes automatically after all jobs pass.
 
 ### Prerequisites
 
