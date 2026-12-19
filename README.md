@@ -191,7 +191,8 @@ The FFmpeg CLI generates test fixtures. Windows and macOS include video support.
 ### Windows binaries with Docker
 
 Use Windows containers on a compatible x64 Windows host with Visual Studio
-C++ x64 tools, the Windows SDK, Git, CMake, Ninja, FFmpeg and vcpkg installed.
+C++ x64 tools and CMake tools for Windows (including Ninja), the Windows SDK,
+Git, CMake, FFmpeg and vcpkg installed.
 Set `VCPKG_INSTALLATION_ROOT` to the vcpkg root. Extract the verified x64
 dependencies to `C:\vcpkg_installed` as shown in the Windows job in
 [ci.yml](.github/workflows/ci.yml).

@@ -19,7 +19,8 @@ if ($ffmpeg -like '*\chocolatey\bin\*') {
     $ffmpeg = (Get-ChildItem "$env:ChocolateyInstall\lib\ffmpeg" -Recurse -Filter ffmpeg.exe | Select-Object -First 1).FullName
 }
 $tools = New-Item -ItemType Directory -Force "$root\build-win-tools"
-Copy-Item (Get-Command ninja.exe).Source $tools
+# Chocolatey may expose a launcher that cannot resolve its target in Docker.
+Copy-Item "$vs\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja\ninja.exe" $tools
 Copy-Item $ffmpeg $tools
 
 # Keep the toolchain read-only. Only the checkout receives build outputs.
