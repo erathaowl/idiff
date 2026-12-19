@@ -1,4 +1,4 @@
-FROM ubuntu:24.04 AS build
+FROM ubuntu:26.04 AS build
 
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
     build-essential ca-certificates cmake ffmpeg git libgtk-3-dev libmagick++-dev \
@@ -9,10 +9,10 @@ WORKDIR /src
 COPY . .
 ARG IDIFF_VERSION
 ARG JOBS=2
-# Ubuntu 24.04's FFmpeg CLI generates fixtures. Its libraries predate FFmpeg 8.
+# Keep the Linux test configuration without video playback. FFmpeg generates fixtures.
 RUN cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
         ${IDIFF_VERSION:+-DIDIFF_VERSION="$IDIFF_VERSION"} \
-        -DIDIFF_WITH_FFMPEG=OFF -DIDIFF_BUILD_TESTS=ON \
+        -DIDIFF_WITH_IMAGEMAGICK=ON -DIDIFF_WITH_FFMPEG=OFF -DIDIFF_BUILD_TESTS=ON \
     && cmake --build build --parallel "$JOBS" \
     && ctest --test-dir build --output-on-failure --no-tests=error -j "$JOBS"
 

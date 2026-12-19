@@ -177,17 +177,33 @@ to change the default of two parallel jobs. Use `--no-cache` to force a fresh
 build and test run. The first build needs internet access to fetch dependencies.
 
 The archive contains the desktop executable, icon, license, CLI and MCP tools.
-It targets Ubuntu 24.04 x86-64 and links dynamically to system libraries.
-On Ubuntu 24.04, the following packages provide the required libraries.
+It targets Ubuntu 26.04 x86-64 and links dynamically to system libraries.
+On Ubuntu 26.04, the following packages provide the required libraries.
 
 ```bash
-sudo apt install libopencv-dev libraw-dev libsdl2-dev libgtk-3-dev
+sudo apt install libopencv-dev libraw-dev libsdl2-dev libgtk-3-dev libmagick++-dev
 ./idiff-v0.7.1-linux-x86_64/idiff
 ```
 
-The Linux build uses the FFmpeg CLI for test fixtures. Video playback requires
-newer FFmpeg libraries and remains disabled in this build. Windows and macOS
-use their native build tools with video support.
+Linux tests exercise the ImageMagick 7 backend with video playback disabled.
+The FFmpeg CLI generates test fixtures. Windows and macOS include video support.
+
+### Windows binaries with Docker
+
+Use Windows containers on a compatible x64 Windows host with Visual Studio
+C++ x64 tools, the Windows SDK, Git, CMake, Ninja, FFmpeg and vcpkg installed.
+Set `VCPKG_INSTALLATION_ROOT` to the vcpkg root. Extract the verified x64
+dependencies to `C:\vcpkg_installed` as shown in the Windows job in
+[ci.yml](.github/workflows/ci.yml).
+
+```powershell
+./scripts/build-windows-docker.ps1 -Version 0.7.1
+```
+
+The script mounts the host toolchain read-only in a Windows Server 2022
+container. It builds with MSVC, runs CTest and places the executable and
+runtime DLLs in `build-windows\src\app`. Use `-Image` to select a compatible
+Windows Server container image. macOS still builds on a native runner.
 
 ### GitHub Actions
 

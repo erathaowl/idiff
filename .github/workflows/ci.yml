@@ -191,13 +191,15 @@ jobs:
           if-no-files-found: error
 
   windows:
-    name: Windows x64
+    name: Windows x64 (Docker)
     needs: version
-    runs-on: windows-latest
+    runs-on: windows-2022
     env:
       VERSION: ${{ needs.version.outputs.number }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Install FFmpeg CLI for test fixtures
         run: choco install ffmpeg --yes --no-progress
@@ -213,34 +215,16 @@ jobs:
           }
           7z x deps.zip -oC:\vcpkg_installed -y | Out-Null
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          'C:\vcpkg_installed\x64-windows\bin' >> $env:GITHUB_PATH
 
-      - name: Configure
-        run: |
-          cmake -B build -A x64 `
-            "-DIDIFF_VERSION=$env:VERSION" `
-            "-DCMAKE_TOOLCHAIN_FILE=$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" `
-            -DVCPKG_TARGET_TRIPLET=x64-windows `
-            -DVCPKG_INSTALLED_DIR=C:\vcpkg_installed `
-            -DVCPKG_MANIFEST_MODE=OFF `
-            -DIDIFF_WITH_FFMPEG=ON `
-            -DIDIFF_BUILD_TESTS=ON
-
-      - name: Build
-        run: cmake --build build --config Release --parallel
-
-      - name: Test
-        run: ctest --test-dir build -C Release --no-tests=error --output-on-failure
-
-      - name: Package runtime DLLs
-        run: cmake --build build --config Release --target idiff_package
+      - name: Compile, test and package DLLs in a Windows container
+        run: ./scripts/build-windows-docker.ps1 -Version $env:VERSION
 
       - name: Create portable Windows archive
         run: |
           $stage = "dist\idiff-v$env:VERSION-windows"
           New-Item -ItemType Directory -Force -Path $stage | Out-Null
-          Copy-Item build\src\app\Release\idiff.exe $stage
-          Copy-Item build\src\app\Release\*.dll $stage
+          Copy-Item build-windows\src\app\idiff.exe $stage
+          Copy-Item build-windows\src\app\*.dll $stage
           Copy-Item tools\idiff-mcp $stage -Recurse -Exclude '.venv','__pycache__'
           if ((Get-Item "$stage\idiff.exe").VersionInfo.ProductVersion -ne $env:VERSION) {
             throw 'The packaged executable has the wrong version'
