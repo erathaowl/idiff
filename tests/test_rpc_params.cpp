@@ -57,10 +57,14 @@ class TempFile {
 public:
     TempFile() {
         namespace fs = std::filesystem;
-        dir_ = fs::temp_directory_path() /
-               ("idiff-rpc-params-" + std::to_string(
-                   std::chrono::steady_clock::now().time_since_epoch().count()));
-        fs::create_directories(dir_ / "sub");
+        const auto root = fs::temp_directory_path();
+        auto id = std::chrono::steady_clock::now().time_since_epoch().count();
+        // Parallel CTest processes can observe the same clock tick. Only
+        // clean up a directory this fixture created exclusively.
+        do {
+            dir_ = root / ("idiff-rpc-params-" + std::to_string(id++));
+        } while (!fs::create_directory(dir_));
+        fs::create_directory(dir_ / "sub");
         file_ = dir_ / "a.png";
         std::ofstream(file_).put('x');
     }
