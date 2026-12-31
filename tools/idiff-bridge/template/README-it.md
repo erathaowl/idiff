@@ -12,6 +12,8 @@ Usa `./idiff-bridge new review` per copiare il modello. Personalizza [adapter.to
 4. Quali decisioni inviare? Definisci un’azione per ognuna, con `[[buttons]]` e tipi in `[params.<action>.<arg>]`.
 5. Manca una funzione? Consulta il [riferimento RPC](https://github.com/erathaowl/idiff/blob/master/docs/rpc-design-it.md). Lascia nell’adattatore la logica specifica del servizio.
 
+Per un gruppo con più di due immagini, prova anche Pairwise. Il pulsante di revisione invia il giudizio per il caso identificato da `meta.case_id`, anche quando sono visibili solo due immagini.
+
 ## Contratto del modello
 
 `open` legge `GET /api/config?batch=b1`. Ogni gruppo richiede nome ed elenco di voci con `path`. Il titolo `title` è facoltativo. `meta.case_id` resta nella sessione del bridge. Adatta `_groups_from` in [adapter.py](https://github.com/erathaowl/idiff/blob/master/tools/idiff-bridge/template/adapter.py) alla risposta del servizio.

@@ -1,4 +1,4 @@
-# idiff JSON-RPC 2.0 and MCP · 0.8.1
+# idiff JSON-RPC 2.0 and MCP · 0.8.4
 
 [Italiano](rpc-design-it.md) · [idiff](../README.md) · [GitHub](https://github.com/erathaowl/idiff)
 
@@ -188,7 +188,7 @@ integer index afterwards; a path that matches both is rejected.
 
 | Method | Params | Result |
 |---|---|---|
-| `state.get` | none | `{identity, entries:[{index,path,filename,label,width,height,frames,frame_offset,cached_frame}], selection:[int], reference:int\|null, explicit_reference:bool, group_mode:"none"\|"by_name"\|"by_folder", group_by_name:bool, view:{mode,slider,orientation,angle,swapped,zoom,pan_x,pan_y,channel_view,reveal:{radius,gain,smooth,channel,normalize,normalize_sigma,palette}}, timeline:{current_frame,total_frames,fps}, comparison_references:{key->path}, current_comparison_key:string\|null}` |
+| `state.get` | none | `{identity, entries:[{index,path,filename,label,width,height,frames,frame_offset,cached_frame}], selection:[int], reference:int\|null, explicit_reference:bool, group_mode:"none"\|"by_name"\|"by_folder", group_by_name:bool, pairwise_mode:bool, view:{mode,slider,orientation,angle,swapped,zoom,pan_x,pan_y,channel_view,reveal:{radius,gain,smooth,channel,normalize,normalize_sigma,palette}}, timeline:{current_frame,total_frames,fps}, comparison_references:{key->path}, current_comparison_key:string\|null}` |
 
 ### Mutations
 
@@ -206,6 +206,7 @@ integer index afterwards; a path that matches both is rejected.
 | `selection.select_group` | `{entry}` | `{changed:bool, indices:[int]}` |
 | `selection.select_range` | `{from:int, to:int}` | `{changed:bool, indices:[int]}` |
 | `view.set_mode` | `{mode:"split"\|"overlay"\|"difference"\|"reveal", slider?:float, orientation?:string, angle?:float, swapped?:bool}` | `{}` |
+| `view.set_pairwise_mode` | `{enabled:bool}` | `{}` (persisted, see below) |
 | `view.set_group_mode` | `{mode:"none"\|"by_name"\|"by_folder"}` | `{}` |
 | `view.set_group_by_name` | `{enabled:bool}` | `{}` — **deprecated alias** for `view.set_group_mode` (mapped to `none`/`by_name`); kept so old clients keep working |
 | `view.set_reveal` | `{radius?:number(1..1000 px), gain?:number(0.1..1000), smooth?:bool, channel?:"luma"\|"red"\|"green"\|"blue"\|"chroma_rg"\|"chroma_by"\|"lab_a"\|"lab_b", normalize?:bool, normalize_sigma?:number(1..1000 px), palette?:"gray"\|"inferno"\|"viridis"\|"coolwarm"}` | `{}` — all fields optional; rebuilds the Reveal view. `channel` picks the scalar field (chroma axes expose colour structure a luminance residual cancels out). `normalize` divides the residual by a blurred local magnitude, so one gain serves both flat background and textured mid-tones instead of saturating one of them |
@@ -220,6 +221,32 @@ integer index afterwards; a path that matches both is rejected.
 | `timeline.set_frame_offset` | `{entry, offset:int}` | `{index:int, offset:int}` |
 
 **Overlay options.** `slider` is clamped to 0..1 along the directed normal (0.5 centers the divider). `orientation` accepts `vertical` (default), `horizontal` or `free` (keeps the previous angle). `angle` is clockwise degrees from vertical; supplying it alone selects Free. Fixed orientations require matching angles (0 or 90). `swapped` reverses only the visual mapping. Omitted fields keep their session values. `view.screenshot` applies overrides only to the export, including the thin divider but not its handles. A matching live layout uses the visible crop; a mode override without a matching layout uses the full canvas.
+
+### Pairwise selection
+
+`state.get` reports `pairwise_mode` at the top level. The setting defaults
+to `false` and persists across sessions. Calling `view.set_pairwise_mode`
+with `{"enabled":true}` pins the current reference and keeps at most one
+other entry. With an empty selection, the first click sets the reference.
+Disabling the mode keeps the current selection. A missing or non-boolean
+`enabled` field returns `-32602 InvalidParams`.
+
+While enabled, a successful request can select fewer entries than requested.
+
+- `selection.set` validates the entire request, including group boundaries,
+  before replacing the selection. It keeps the resolved reference and the
+  lowest other index, regardless of input order. An empty array clears the
+  selection. Read the `selection` field of `state.get` to see the result.
+- `selection.select_group` resolves the selected group's saved reference
+  before applying the same limit. For example, a group with indices
+  `[0, 1, 2]` and saved reference `2` yields `[0, 2]`.
+- `selection.select_range` validates both endpoints, then treats `to` as a
+  click, even for a descending range. It replaces the candidate, selects
+  only the reference if `to` is the reference, or pins `to` if no reference
+  exists.
+
+The group and range methods return the final `indices`. Their `changed`
+flag compares those indices with the selection before the request.
 
 ### Queries
 
@@ -315,4 +342,4 @@ python3 tools/idiffctl/idiffctl.py --pid 12345 call view.set_mode '{"mode":"over
 
 On Windows use `python` from PowerShell. Use absolute paths in raw calls. Re-read state after mutations. Grouping can reject cross-group selections. Pairwise can reduce the selection to two. `state.get` uses display labels for channels. Send lowercase enum values to `view.set_channel`. A failed configuration load can return the previous session. Verify expected paths.
 
-In 0.8.1 use the GUI for tag editing, filtering, Pairwise activation and saving the comparison JSON. `view.screenshot` exports a rendered image. For new endpoints update [handlers](../src/app/app_rpc_methods.cpp), validation, tests, client schemas and both reference tables. Run CTest and check Windows pipes and POSIX sockets separately.
+Use the GUI to edit and filter tags and save the comparison JSON. `view.screenshot` exports a rendered image. For new endpoints update [handlers](../src/app/app_rpc_methods.cpp), validation, tests, client schemas and both reference tables. Run CTest and check Windows pipes and POSIX sockets separately.

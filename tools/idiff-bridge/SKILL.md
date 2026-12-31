@@ -61,6 +61,8 @@ Every command prints one JSON document on stdout. Adapters live in
 `ctx.register_buttons()`. Types: `Group(name, items, description, meta)`,
 `Item(url, title, description)`.
 
+Use `ctx.current_group()` to identify the group under review. In Pairwise mode the visible selection can contain only a subset of its entries.
+
 ## Rules
 
 - `@action(url=True)` only for read-only actions: any web page can open a

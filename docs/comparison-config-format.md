@@ -23,6 +23,8 @@ URL 落到本地文件——尤其是"同一份 JSON 在有网机器和离线机
 加载后 idiff 立即显示第 0 组；组之间用
 `comparison_config.switch_group` `{"group_index": N}` 切换。
 
+Pairwise 是应用设置。即使界面只显示两项，配置 JSON 仍保留组内所有条目。详见 [Pairwise 选择规则](rpc-design.md#pairwise-selection)。
+
 ## 2. 推荐格式
 
 外部项目按这个形状生成即可，它是所有宽容解析分支的交集：

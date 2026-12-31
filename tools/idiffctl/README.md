@@ -46,6 +46,16 @@ From the repository root run `python3 tools/idiffctl/idiffctl.py COMMAND`. Use `
 
 After a load, a sort or a removal, refresh indices with `state`. Use an index for duplicates. Verify the expected paths after `comparison_config.load`. Use the GUI to save configuration tags.
 
+## Pairwise from the command line
+
+`state --brief` includes `pairwise_mode`. The setting persists. Use `false` to restore multi-selection. While enabled, `select --range FROM TO` picks `TO` as the candidate.
+
+```bash
+python3 tools/idiffctl/idiffctl.py call view.set_pairwise_mode '{"enabled":true}'
+python3 tools/idiffctl/idiffctl.py state --brief
+python3 tools/idiffctl/idiffctl.py call view.set_pairwise_mode '{"enabled":false}'
+```
+
 ## Conventions
 
 - **ENTRY** arguments name a library entry. A decimal number is an

@@ -4,9 +4,11 @@
 
 Per le modifiche a idiff segui il flusso fra controller e interfaccia. Consulta anche [CodeBuddy](CODEBUDDY-it.md) per i moduli.
 
-## Manutenzione del fork · 0.8.1
+## Manutenzione del fork · 0.8.4
 
 [Build](https://github.com/erathaowl/idiff/actions/workflows/ci.yml) · [Release](https://github.com/erathaowl/idiff/actions/workflows/release.yml) · [JSON](docs/comparison-config-format-it.md) · [RPC](docs/rpc-design-it.md) · [CLI](tools/idiffctl/README-it.md) · [Bridge](tools/idiff-bridge/README-it.md) · [MCP](tools/idiff-mcp/README-it.md) · [Changelog](CHANGELOG-it.md)
+
+- Verifica `view.set_pairwise_mode` e `state.get` con [il test RPC Linux](tests/test_rpc_pairwise.py). Il test usa un profilo temporaneo e controlla che i cambi di candidata conservino le impostazioni di Overlay.
 
 - [AppController](src/app/controller.cpp) gestisce le selezioni, Pairwise e i tag numerici. [Media List](src/app/ui/image_list.cpp) applica il filtro OR mantenendo gli indici. Verifica che il riferimento resti fisso quando sostituisci la candidata.
 - [ComparisonConfigService](src/domain/comparison_config_service.cpp) conserva le modifiche dei gruppi. Lo [scrittore JSON](src/core/comparison_config.cpp) usa il puntatore JSON al gruppo e la posizione originale della voce. Prova alias, voci saltate, URL ripetuti, rimozioni, errori di Salva con nome e metadati sconosciuti.

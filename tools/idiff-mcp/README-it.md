@@ -6,7 +6,9 @@ Il server traduce le chiamate MCP su stdio in richieste JSON-RPC per la finestra
 
 ## Installazione dal fork
 
-Usa un [clone completo](https://github.com/erathaowl/idiff/tree/master/tools). I pacchetti 0.8.1 includono `idiff-mcp` senza il modulo condiviso [idiff_client.py](../idiffctl/idiff_client.py). Se compare `ModuleNotFoundError: idiff_client`, esegui la configurazione dal clone e indica al client lo script del clone. Mantieni le due cartelle affiancate.
+Usa un [clone completo](https://github.com/erathaowl/idiff/tree/master/tools). I pacchetti 0.8.4 includono `idiff-mcp` senza il modulo condiviso [idiff_client.py](../idiffctl/idiff_client.py). Se compare `ModuleNotFoundError: idiff_client`, esegui la configurazione dal clone e indica al client lo script del clone. Mantieni le due cartelle affiancate.
+
+`get_state` espone `pairwise_mode`. Con Pairwise attivo, `set_selection` conserva al massimo due voci. Per cambiare la preferenza usa [idiffctl](../idiffctl/README-it.md#pairwise-da-terminale) oppure la casella nella Media List.
 
 ### macOS / Linux
 

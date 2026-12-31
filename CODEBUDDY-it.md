@@ -4,9 +4,11 @@
 
 Per individuare il modulo da modificare parti dai target e dai flussi descritti qui. Vedi anche [Claude Code](CLAUDE-it.md).
 
-## Manutenzione del fork · 0.8.1
+## Manutenzione del fork · 0.8.4
 
 [Build](https://github.com/erathaowl/idiff/actions/workflows/ci.yml) · [Release](https://github.com/erathaowl/idiff/actions/workflows/release.yml) · [JSON](docs/comparison-config-format-it.md) · [RPC](docs/rpc-design-it.md) · [CLI](tools/idiffctl/README-it.md) · [Bridge](tools/idiff-bridge/README-it.md) · [MCP](tools/idiff-mcp/README-it.md) · [Changelog](CHANGELOG-it.md)
+
+- Verifica `view.set_pairwise_mode` e `state.get` con [il test RPC Linux](tests/test_rpc_pairwise.py). Il test usa un profilo temporaneo e controlla che i cambi di candidata conservino le impostazioni di Overlay.
 
 - [AppController](src/app/controller.cpp) gestisce le selezioni, Pairwise e i tag numerici. [Media List](src/app/ui/image_list.cpp) applica il filtro OR mantenendo gli indici. In Pairwise le frecce ricavano la posizione dalla selezione e riusano il callback del clic. La cancellazione globale aggiorna i tag delle righe caricate e di tutti i gruppi in memoria. `panel.compact_tags` è disattivato per impostazione predefinita in [AppSettings](src/app/settings.h); i colori automatici non vengono serializzati.
 - [ComparisonConfigService](src/domain/comparison_config_service.cpp) conserva le modifiche dei gruppi. Lo [scrittore JSON](src/core/comparison_config.cpp) usa il puntatore JSON al gruppo e la posizione originale della voce. Prova alias, voci saltate, URL ripetuti, rimozioni, errori di Salva con nome e metadati sconosciuti.

@@ -19,7 +19,9 @@ idiff gains an RPC method, and nothing beyond that.
 
 ## Setup from the fork
 
-Use a complete [checkout](https://github.com/erathaowl/idiff/tree/master/tools). The 0.8.1 release packages copy `idiff-mcp` without its sibling [idiff_client.py](../idiffctl/idiff_client.py). If you see `ModuleNotFoundError: idiff_client`, run setup in the checkout and point your host at that script. Keep the two directories side by side.
+Use a complete [checkout](https://github.com/erathaowl/idiff/tree/master/tools). The 0.8.4 release packages copy `idiff-mcp` without its sibling [idiff_client.py](../idiffctl/idiff_client.py). If you see `ModuleNotFoundError: idiff_client`, run setup in the checkout and point your host at that script. Keep the two directories side by side.
+
+`get_state` exposes `pairwise_mode`. While enabled, `set_selection` keeps at most two entries. Change the preference with [idiffctl](../idiffctl/README.md#pairwise-from-the-command-line) or the Media List checkbox.
 
 ### macOS / Linux
 

@@ -43,6 +43,8 @@ La normalizzazione locale permette di vedere dettagli su superfici uniformi e zo
 
 Verifica i file del primo gruppo dopo il caricamento. Usa la GUI per salvare il JSON. Consulta lo [schema RPC](../../docs/rpc-design-it.md).
 
+Prima di selezionare più di due voci, controlla `pairwise_mode` con `state --brief`. Per disattivarlo usa `./idiffctl.py call view.set_pairwise_mode '{"enabled":false}'`. Ripristina la preferenza iniziale dopo una modifica temporanea.
+
 ## Fotogrammi consecutivi
 
 ```bash

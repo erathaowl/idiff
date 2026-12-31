@@ -100,6 +100,8 @@ idiffctl.py call library.set_loader_backend '{"backend": "ffmpeg"}'
 idiffctl.py call library.duplicate '{"index": 0, "frame_offset": 1}'
 ```
 
+Before selecting more than two entries, check `pairwise_mode` with `state --brief`. To disable it, run `idiffctl.py call view.set_pairwise_mode '{"enabled":false}'`. Restore the original preference after temporary changes.
+
 ## Comparing frames inside one animated GIF
 
 GIF files load as multi-frame sources. To compare frame N with frame

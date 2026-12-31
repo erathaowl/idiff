@@ -109,9 +109,11 @@ idiff (exe)   App, AppController, Viewport, ImGui panels, RPC method
 - Some app-layer sources compiled directly into test executable instead of a library target
 
 
-## Fork maintenance · 0.8.1
+## Fork maintenance · 0.8.4
 
 [Build](https://github.com/erathaowl/idiff/actions/workflows/ci.yml) · [Release](https://github.com/erathaowl/idiff/actions/workflows/release.yml) · [JSON](docs/comparison-config-format.md) · [RPC](docs/rpc-design.md) · [CLI](tools/idiffctl/README.md) · [Bridge](tools/idiff-bridge/README.md) · [MCP](tools/idiff-mcp/README.md) · [Changelog](CHANGELOG.md)
+
+- Run the [Linux RPC test](tests/test_rpc_pairwise.py) for changes to `view.set_pairwise_mode` or `state.get`. It uses a temporary profile and checks that candidate changes preserve the overlay settings.
 
 - [AppController](src/app/controller.cpp) owns selection changes, Pairwise and numeric tags. [Media List](src/app/ui/image_list.cpp) uses an OR filter without renumbering entries. Keep pinned references stable when changing candidates.
 - [ComparisonConfigService](src/domain/comparison_config_service.cpp) retains group edits. The [JSON writer](src/core/comparison_config.cpp) patches the original structure using the group pointer and item position. Test aliases, skipped items, repeated URLs, removal, Save As failure and unknown metadata.

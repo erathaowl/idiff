@@ -146,9 +146,11 @@ The `idiffctl` ctest entry runs `tools/idiffctl/test_idiffctl.py` (Python 3 unit
 - Third-party dependencies via FetchContent (imgui, Catch2, nfd, nlohmann_json, asio) with system-package fallbacks; LibRaw, ImageMagick, and FFmpeg are detected on the system only
 
 
-## Fork maintenance · 0.8.1
+## Fork maintenance · 0.8.4
 
 [Build](https://github.com/erathaowl/idiff/actions/workflows/ci.yml) · [Release](https://github.com/erathaowl/idiff/actions/workflows/release.yml) · [JSON](docs/comparison-config-format.md) · [RPC](docs/rpc-design.md) · [CLI](tools/idiffctl/README.md) · [Bridge](tools/idiff-bridge/README.md) · [MCP](tools/idiff-mcp/README.md) · [Changelog](CHANGELOG.md)
+
+- Run the [Linux RPC test](tests/test_rpc_pairwise.py) for changes to `view.set_pairwise_mode` or `state.get`. It uses a temporary profile and checks that candidate changes preserve the overlay settings.
 
 - [AppController](src/app/controller.cpp) owns selection changes, Pairwise and numeric tags. [Media List](src/app/ui/image_list.cpp) uses an OR filter without renumbering entries. Pairwise arrows derive their anchor from the selection and reuse the click callback. Global clear updates both resident tags and every config group in memory. `panel.compact_tags` defaults to false in [AppSettings](src/app/settings.h); badge colors are derived, never serialized.
 - [ComparisonConfigService](src/domain/comparison_config_service.cpp) retains group edits. The [JSON writer](src/core/comparison_config.cpp) patches the original structure using the group pointer and item position. Test aliases, skipped items, repeated URLs, removal, Save As failure and unknown metadata.

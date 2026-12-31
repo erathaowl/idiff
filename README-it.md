@@ -2,7 +2,7 @@
 
 [English](README.md) · [GitHub](https://github.com/erathaowl/idiff) · [Release](https://github.com/erathaowl/idiff/releases/latest) · [Actions](https://github.com/erathaowl/idiff/actions) · [Upstream](https://github.com/quink-black/idiff)
 
-Confronta immagini e fotogrammi con [idiff 0.8.1](https://github.com/erathaowl/idiff/releases/tag/v0.8.1). Estrai tutto lo [ZIP Windows x64](https://github.com/erathaowl/idiff/releases/download/v0.8.1/idiff-v0.8.1-windows.zip) e avvia `idiff.exe` accanto alle DLL. Su macOS apri il [DMG](https://github.com/erathaowl/idiff/releases/download/v0.8.1/idiff-v0.8.1-macos.dmg) oppure estrai lo [ZIP](https://github.com/erathaowl/idiff/releases/download/v0.8.1/idiff-v0.8.1-macos.zip). Su Linux compila dai sorgenti.
+Confronta immagini e fotogrammi con [idiff 0.8.4](https://github.com/erathaowl/idiff/releases/tag/v0.8.4). Estrai tutto lo [ZIP Windows x64](https://github.com/erathaowl/idiff/releases/download/v0.8.4/idiff-v0.8.4-windows.zip) e avvia `idiff.exe` accanto alle DLL. Su macOS apri il [DMG](https://github.com/erathaowl/idiff/releases/download/v0.8.4/idiff-v0.8.4-macos.dmg) oppure estrai lo [ZIP](https://github.com/erathaowl/idiff/releases/download/v0.8.4/idiff-v0.8.4-macos.zip). Su Linux compila dai sorgenti.
 
 [Comparison JSON](docs/comparison-config-format-it.md) · [CLI](tools/idiffctl/README-it.md) · [RPC](docs/rpc-design-it.md) · [MCP](tools/idiff-mcp/README-it.md) · [Bridge](tools/idiff-bridge/README-it.md) · [Changelog](CHANGELOG-it.md)
 
@@ -33,6 +33,8 @@ Con il focus su **Media List**, **↑** e **↓** sostituiscono la candidata nel
 Fissa Ref e attiva **Pairwise mode**. Fai clic su un nome o una casella, anche in un altro gruppo dell’elenco, per sostituire la candidata. Un altro clic sulla stessa candidata mantiene la coppia. Fai clic su Ref per vederla da sola. Se imposti la candidata come Ref, i ruoli si scambiano.
 
 All’attivazione idiff conserva Ref e la prima altra immagine selezionata. Con selezione vuota parte dal primo clic. **Select Group** o il selettore JSON richiamano i riferimenti dei gruppi. Quando disattivi Pairwise, la coppia resta selezionata e puoi aggiungere altre immagini. L’opzione è inizialmente disattivata e idiff la ricorda tra le sessioni.
+
+Da RPC leggi `pairwise_mode` con `state.get`. Per cambiare la preferenza chiama `view.set_pairwise_mode` con `{"enabled":true}` o `{"enabled":false}`. La [guida alla selezione Pairwise](docs/rpc-design-it.md#selezione-pairwise) descrive gli effetti sulle selezioni multiple e sugli intervalli.
 
 ![Overlay](resource/overlay.png)
 
@@ -140,7 +142,7 @@ Da Channel scegli All, RGB senza trasparenza, R, G, B, Alpha (Gray), Alpha Conto
 
 ## Automazione
 
-Ogni finestra espone JSON-RPC 2.0 su `/tmp/idiff-<pid>.sock` in ambiente POSIX o `\\.\pipe\idiff-<pid>` su Windows. Usa `IDIFF_PID` per scegliere l’istanza. [idiffctl](tools/idiffctl/README-it.md) permette di caricare file, selezionare voci, misurare ed esportare la vista. Avvia il [server MCP](tools/idiff-mcp/README-it.md) dal clone perché negli archivi 0.8.1 manca il client condiviso.
+Ogni finestra espone JSON-RPC 2.0 su `/tmp/idiff-<pid>.sock` in ambiente POSIX o `\\.\pipe\idiff-<pid>` su Windows. Usa `IDIFF_PID` per scegliere l’istanza. [idiffctl](tools/idiffctl/README-it.md) permette di caricare file, selezionare voci, misurare ed esportare la vista. Avvia il [server MCP](tools/idiff-mcp/README-it.md) dal clone perché negli archivi 0.8.4 manca il client condiviso.
 
 ### Azioni
 

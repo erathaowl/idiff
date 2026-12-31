@@ -32,6 +32,8 @@ Le impostazioni sono in `review.toml` nella cartella di base. Mantieni i permess
 
 Il manifesto definisce i pulsanti in `[[buttons]]`. `actions.set` li registra e il clic avvia il comando con `IDIFF_PID`. Il bridge mantiene `XDG_CONFIG_HOME`, `XDG_CACHE_HOME`, `IDIFF_BRIDGE_ADAPTERS` e `IDIFF_BIN` se impostati. Per le immagini usa percorsi relativi alla cartella del JSON o URL HTTP(S). idiff cerca anche fino a tre cartelle superiori. I percorsi senza schema mancanti falliscono localmente. Salvare i tag nel JSON è distinto dall’invio di un giudizio al servizio.
 
+Con [Pairwise](../../docs/rpc-design-it.md#selezione-pairwise) attivo, il gruppo caricato può contenere più immagini della coppia visibile. `current` restituisce il gruppo e i suoi metadati.
+
 ## Collegamenti macOS e test
 
 `./idiff-bridge install-url-handler` crea normalmente `~/Applications/idiff-bridge-link.app` e registra lo schema `idiff-bridge`. Ripeti dopo aver spostato il programma perché il percorso è incorporato. Esegui `python3 -m unittest discover -s tests` dalla cartella dello strumento. I test del singolo adattatore risiedono nella sua cartella.

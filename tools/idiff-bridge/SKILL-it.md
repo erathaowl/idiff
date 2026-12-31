@@ -31,6 +31,8 @@ Su macOS `./idiff-bridge install-url-handler` installa il gestore dei link. Usa 
 4. Definisci `[[buttons]]` e `[params.<action>.<arg>]` nel manifesto. I tipi dichiarati hanno precedenza sulle annotazioni. Registra i pulsanti con `ctx.show_config`.
 5. Prova con `FakeIdiff(auto_load=True)` e `FakeService` in `idiff_bridge.testing`. Verifica `doctor` e il collegamento di lettura in una finestra reale.
 
+Usa `ctx.current_group()` per identificare il gruppo da valutare. In modalità Pairwise la selezione visibile può contenere solo una parte delle voci del gruppo.
+
 ## API e regole
 
 `ctx.show_config(groups, group=None, index=0)` apre il confronto. Usa `ctx.current_group()` per i metadati, `ctx.advance(step)` per navigare e `ctx.notify(text)` per gli avvisi. Sono disponibili `ctx.settings`, `ctx.config_file(template)`, `ctx.idiff.call(method, params)` e `ctx.register_buttons()`. `ctx.act(labels, params, replace=False)` aggiunge pulsanti a quelli della sessione.

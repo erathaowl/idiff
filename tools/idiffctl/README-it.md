@@ -39,6 +39,16 @@ Dalla radice del clone esegui `python3 tools/idiffctl/idiffctl.py COMMAND`. In P
 
 Aggiorna gli indici con `state` dopo caricamenti, ordinamenti o rimozioni. Per i duplicati usa l’indice. Verifica i percorsi attesi dopo `comparison_config.load`. Per salvare i tag della configurazione usa la GUI.
 
+## Pairwise da terminale
+
+`state --brief` mostra `pairwise_mode`. La preferenza persiste. Per ripristinare la selezione multipla usa `false`. Con Pairwise attivo `select --range FROM TO` cambia candidata usando `TO`.
+
+```bash
+python3 tools/idiffctl/idiffctl.py call view.set_pairwise_mode '{"enabled":true}'
+python3 tools/idiffctl/idiffctl.py state --brief
+python3 tools/idiffctl/idiffctl.py call view.set_pairwise_mode '{"enabled":false}'
+```
+
 ## Convenzioni
 
 Un ENTRY numerico è un indice. Altrimenti vale come percorso, prima letterale e poi risolto sullo stesso file. I percorsi relativi dei comandi dedicati diventano assoluti rispetto alla cartella di lavoro del client. Con più finestre la precedenza è `--pid`, poi `IDIFF_PID`, poi l’unica istanza disponibile. Trovi `idiff:<pid>` nella finestra.

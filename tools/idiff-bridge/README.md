@@ -67,6 +67,8 @@ in idiff's environment, so `XDG_CONFIG_HOME`, `XDG_CACHE_HOME`,
 process into the command; settings variables are not, because they hold
 secrets.
 
+With [Pairwise](../../docs/rpc-design.md#pairwise-selection) enabled, the loaded group can contain more images than the displayed pair. `current` returns the group and its metadata.
+
 ## Images
 
 idiff resolves a config entry's path against the directory holding the

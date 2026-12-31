@@ -1,4 +1,4 @@
-# idiff JSON-RPC 2.0 e MCP · 0.8.1
+# idiff JSON-RPC 2.0 e MCP · 0.8.4
 
 [English](rpc-design.md) · [idiff](../README-it.md) · [GitHub](https://github.com/erathaowl/idiff)
 
@@ -38,7 +38,7 @@ Su POSIX la pulizia dei socket obsoleti verifica sia la risposta sia l’esisten
 |---|---|---|
 | `app.identity` | nessuno | `{name, pid, socket, label}` |
 | `app.list_instances` | nessuno | `{self_pid, self_socket, self_label, instances:[{path,pid,alive,removed,self?,label?}]}` |
-| `state.get` | nessuno | `{identity, entries:[{index,path,filename,label,width,height,frames,frame_offset,cached_frame}], selection:[int], reference:int\|null, explicit_reference:bool, group_mode:"none"\|"by_name"\|"by_folder", group_by_name:bool, view:{mode,slider,orientation,angle,swapped,zoom,pan_x,pan_y,channel_view,reveal:{radius,gain,smooth,channel,normalize,normalize_sigma,palette}}, timeline:{current_frame,total_frames,fps}, comparison_references:{key->path}, current_comparison_key:string\|null}` |
+| `state.get` | nessuno | `{identity, entries:[{index,path,filename,label,width,height,frames,frame_offset,cached_frame}], selection:[int], reference:int\|null, explicit_reference:bool, group_mode:"none"\|"by_name"\|"by_folder", group_by_name:bool, pairwise_mode:bool, view:{mode,slider,orientation,angle,swapped,zoom,pan_x,pan_y,channel_view,reveal:{radius,gain,smooth,channel,normalize,normalize_sigma,palette}}, timeline:{current_frame,total_frames,fps}, comparison_references:{key->path}, current_comparison_key:string\|null}` |
 | `library.load` | `{paths:[string]}` | `{added:int, total:int}` |
 | `library.duplicate` | `{entry, frame_offset?:int}` | `{index:int, total:int}` |
 | `library.set_reference` | `{entry}` | `{}` |
@@ -51,6 +51,7 @@ Su POSIX la pulizia dei socket obsoleti verifica sia la risposta sia l’esisten
 | `selection.select_group` | `{entry}` | `{changed:bool, indices:[int]}` |
 | `selection.select_range` | `{from:int, to:int}` | `{changed:bool, indices:[int]}` |
 | `view.set_mode` | `{mode:"split"\|"overlay"\|"difference"\|"reveal", slider?:float, orientation?:string, angle?:float, swapped?:bool}` | `{}` |
+| `view.set_pairwise_mode` | `{enabled:bool}` | `{}` (preferenza persistente) |
 | `view.set_group_mode` | `{mode:"none"\|"by_name"\|"by_folder"}` | `{}` |
 | `view.set_group_by_name` | `{enabled:bool}` | `{}` |
 | `view.set_reveal` | `{radius?:number(1..1000 px), gain?:number(0.1..1000), smooth?:bool, channel?:"luma"\|"red"\|"green"\|"blue"\|"chroma_rg"\|"chroma_by"\|"lab_a"\|"lab_b", normalize?:bool, normalize_sigma?:number(1..1000 px), palette?:"gray"\|"inferno"\|"viridis"\|"coolwarm"}` | `{}` |
@@ -67,10 +68,22 @@ Su POSIX la pulizia dei socket obsoleti verifica sia la risposta sia l’esisten
 | `metrics.compare` | `{ref?:entry, targets?:[entry]}` | `{ref:{index,path}, results:[{index,path,psnr,ssim,mse,identical} \| {index,path,error}]}` |
 | `pixel.sample` | `{x:int, y:int, entries?:[entry]}` | `{x,y,samples:[{index,path,kind,channels,depth,values,text} \| {index,path,error}]}` |
 
+### Selezione Pairwise
+
+`state.get` restituisce `pairwise_mode` al livello principale. Il valore iniziale è `false`. La chiamata `view.set_pairwise_mode` con `{"enabled":true}` fissa il riferimento corrente e conserva al massimo una candidata. Se la selezione è vuota, il primo clic fissa il riferimento. Con `{"enabled":false}` la selezione resta invariata. idiff salva la preferenza tra le sessioni. Un campo `enabled` mancante o di tipo diverso da booleano produce `-32602 InvalidParams`.
+
+Con Pairwise attivo una richiesta riuscita può selezionare meno voci di quelle indicate.
+
+- `selection.set` convalida l’intera richiesta, compresi i vincoli di raggruppamento. Conserva il riferimento determinato dalla nuova selezione e la voce rimanente con l’indice più basso, indipendentemente dall’ordine della richiesta. Un elenco vuoto cancella la selezione. Leggi `selection` con `state.get` per conoscere il risultato.
+- `selection.select_group` recupera il riferimento salvato per il gruppo prima di applicare lo stesso limite. Per il gruppo `[0, 1, 2]` con riferimento `2` restituisce `[0, 2]`.
+- `selection.select_range` convalida entrambi gli estremi e interpreta `to` come un clic anche per gli intervalli discendenti. Sostituisce la candidata oppure mostra solo il riferimento se `to` coincide con esso. Se manca un riferimento, fissa `to`.
+
+Per gruppi e intervalli, `indices` contiene la selezione finale e `changed` indica se gli indici sono cambiati rispetto alla selezione precedente.
+
 ### Utilizzo ed errori
 
 - `library.duplicate` richiede una sorgente con almeno due fotogrammi. La copia condivide il percorso. L’offset si ferma agli estremi. `library.remove` scarica una voce dalla libreria. `library.set_loader_backend` ricarica le immagini, mentre il decoder GIF segue una scelta separata.
-- `selection.set` accetta un solo elenco di indici o di voci. Verifica tutta la richiesta prima della modifica. Per una selezione libera usa `view.set_group_mode` con `none`. `view.set_group_by_name` è un alias storico.
+- `selection.set` accetta un solo elenco di indici o di voci. Verifica tutta la richiesta prima della modifica. Per una selezione libera disattiva Pairwise e imposta `view.set_group_mode` su `none`. `view.set_group_by_name` è un alias storico.
 - In Overlay `slider` è limitato a 0..1 lungo la normale al divisore (0.5 lo centra). `orientation` accetta `vertical` (predefinito), `horizontal` o `free` (mantiene l’angolo). `angle` indica i gradi in senso orario dalla verticale e da solo attiva Free. Gli orientamenti fissi richiedono angoli coerenti (0 o 90). `swapped` inverte solo i lati visibili. I campi omessi mantengono i valori della sessione. `view.screenshot` applica le opzioni solo all’esportazione, con una linea sottile senza maniglie. Usa il ritaglio visibile se il layout corrisponde alla modalità richiesta, altrimenti l’intera immagine.
 - In Reveal il raggio determina la scala dello sfondo, gain amplifica il residuo, smooth riduce la grana e normalize usa la grandezza locale alla scala normalize_sigma. I limiti RPC possono essere più ampi dei cursori grafici. Zoom 1 indica la scala reale e il pan è in pixel dello schermo.
 - `metrics.compare` confronta normalmente Ref con le altre selezioni. Su immagini identiche `identical` vale true e PSNR è null. `pixel.sample` usa coordinate native, partendo dal riferimento. Un errore di decodifica, dimensioni incompatibili o coordinate fuori immagine produce un errore per la singola voce. I risultati validi restano disponibili.
@@ -127,4 +140,4 @@ python3 tools/idiffctl/idiffctl.py --pid 12345 call view.set_mode '{"mode":"over
 
 Su Windows usa `python` da PowerShell. Nelle chiamate dirette usa percorsi assoluti. Rileggi lo stato dopo le modifiche. I gruppi possono impedire selezioni trasversali e Pairwise può limitarle a due elementi. `state.get` riporta i nomi visualizzati dei canali. Invia valori minuscoli a `view.set_channel`. Un caricamento JSON fallito può restituire la sessione precedente. Verifica i percorsi attesi.
 
-Nella 0.8.1 usa la GUI per modificare e filtrare i tag, attivare Pairwise e salvare il JSON. `view.screenshot` esporta un’immagine. Per aggiungere metodi aggiorna [gestori](../src/app/app_rpc_methods.cpp), validazione, test, schemi dei client ed entrambe le tabelle. Esegui CTest e verifica separatamente le pipe Windows e i socket POSIX.
+Usa la GUI per modificare e filtrare i tag e per salvare il JSON. `view.screenshot` esporta un’immagine. Per aggiungere metodi aggiorna [gestori](../src/app/app_rpc_methods.cpp), validazione, test, schemi dei client ed entrambe le tabelle. Esegui CTest e verifica separatamente le pipe Windows e i socket POSIX.

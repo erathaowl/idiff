@@ -2,7 +2,7 @@
 
 [Italiano](README-it.md) · [GitHub](https://github.com/erathaowl/idiff) · [Release](https://github.com/erathaowl/idiff/releases/latest) · [Actions](https://github.com/erathaowl/idiff/actions) · [Upstream](https://github.com/quink-black/idiff)
 
-Compare images and video frames with [idiff 0.8.1](https://github.com/erathaowl/idiff/releases/tag/v0.8.1). Extract the complete [Windows x64 ZIP](https://github.com/erathaowl/idiff/releases/download/v0.8.1/idiff-v0.8.1-windows.zip) and run `idiff.exe` beside its DLLs. macOS users can open the [DMG](https://github.com/erathaowl/idiff/releases/download/v0.8.1/idiff-v0.8.1-macos.dmg) or extract the [ZIP](https://github.com/erathaowl/idiff/releases/download/v0.8.1/idiff-v0.8.1-macos.zip). Build from source on Linux.
+Compare images and video frames with [idiff 0.8.4](https://github.com/erathaowl/idiff/releases/tag/v0.8.4). Extract the complete [Windows x64 ZIP](https://github.com/erathaowl/idiff/releases/download/v0.8.4/idiff-v0.8.4-windows.zip) and run `idiff.exe` beside its DLLs. macOS users can open the [DMG](https://github.com/erathaowl/idiff/releases/download/v0.8.4/idiff-v0.8.4-macos.dmg) or extract the [ZIP](https://github.com/erathaowl/idiff/releases/download/v0.8.4/idiff-v0.8.4-macos.zip). Build from source on Linux.
 
 [Comparison JSON](docs/comparison-config-format.md) · [CLI](tools/idiffctl/README.md) · [RPC](docs/rpc-design.md) · [MCP](tools/idiff-mcp/README.md) · [Bridge](tools/idiff-bridge/README.md) · [Changelog](CHANGELOG.md)
 
@@ -116,6 +116,11 @@ and recall their saved references.
 
 Pairwise mode is off by default. Turning it off keeps the current selection
 and restores multi-selection. idiff remembers the setting between sessions.
+
+RPC clients can read `pairwise_mode` in `state.get` and call
+`view.set_pairwise_mode` with `{"enabled":true}` or `{"enabled":false}`.
+See [Pairwise selection](docs/rpc-design.md#pairwise-selection) for how
+this affects bulk selections and ranges.
 
 ![overlay](resource/overlay.png)
 
@@ -277,7 +282,7 @@ selection, change views, take screenshots, and read state back through
 the same code paths the GUI uses. `tools/idiff-mcp/` ships a Python
 MCP bridge for MCP-capable agents; it auto-discovers running
 instances, or pin one with `IDIFF_PID=<pid>`. See
-[the RPC reference](docs/rpc-design.md) for the wire format and method list. Run MCP from a checkout with the sibling `idiffctl` directory. The 0.8.1 release packages omit that dependency.
+[the RPC reference](docs/rpc-design.md) for the wire format and method list. Run MCP from a checkout with the sibling `idiffctl` directory. The 0.8.4 release packages omit that dependency.
 
 ## Usage
 

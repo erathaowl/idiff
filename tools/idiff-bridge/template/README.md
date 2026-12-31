@@ -41,6 +41,8 @@ where each answer goes.
       handler (`idiff-bridge install-url-handler`) where needed.
 
 
+For groups with more than two images, also test Pairwise mode. The review button submits a verdict for the case identified by `meta.case_id` even when only two images are visible.
+
 ## Template contract
 
 `open` reads `GET /api/config?batch=b1`. Each group needs a name and a list of items with `path`. Optional `title` labels each image. `meta.case_id` stays in the bridge session. Adapt `_groups_from` in [adapter.py](https://github.com/erathaowl/idiff/blob/master/tools/idiff-bridge/template/adapter.py) to match the service.

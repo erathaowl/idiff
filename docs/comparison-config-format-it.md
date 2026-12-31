@@ -12,6 +12,8 @@ python3 tools/idiffctl/idiffctl.py state
 python3 tools/idiffctl/idiffctl.py call comparison_config.switch_group '{"group_index":1}'
 ```
 
+La preferenza Pairwise appartiene all’applicazione. Il file JSON conserva le voci del gruppo anche quando idiff ne mostra solo due. Vedi [Selezione Pairwise](rpc-design-it.md#selezione-pairwise).
+
 ## 2. Struttura consigliata
 
 Metti `compare.json` nella cartella che contiene `input` e `output`. Ogni gruppo descrive un confronto. Solo il percorso è obbligatorio per ciascuna immagine.

@@ -4,12 +4,21 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [0.8.4](https://github.com/erathaowl/idiff/releases/tag/v0.8.4) - 2026-12-31
+
+- Read `pairwise_mode` in `state.get` and change the persisted preference with `view.set_pairwise_mode`.
+- The [RPC guide](docs/rpc-design.md#pairwise-selection) explains which entries remain selected after group and range requests.
+- Regression tests cover overlay settings across candidate changes, individual flat-list toggles and LRU eviction.
+
+## [0.8.3](https://github.com/erathaowl/idiff/releases/tag/v0.8.3) - 2026-12-20
+
+- **Overlay** supports vertical, horizontal and freely rotated dividers. Swap the displayed sides and adjust exports through RPC or the CLI.
+
+## [0.8.2](https://github.com/erathaowl/idiff/releases/tag/v0.8.2) - 2026-12-20
 
 - Media List: edit tags from the context menu, switch between stacked and inline colored badges, and use **Filters** or confirmed **Clear** actions across all groups. Layout is saved separately from comparison JSON.
 - Use ↑/↓ in the focused Pairwise list to change the candidate without moving the reference.
 - Reveal local files in the system file manager or copy originals with **Save As...**. Linux falls back to opening the folder.
-
 - Updated guides and added linked Italian editions.
 
 ## [0.8.1](https://github.com/erathaowl/idiff/tree/v0.8.1) - 2026-12-19
